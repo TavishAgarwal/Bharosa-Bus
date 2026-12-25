@@ -1,5 +1,5 @@
 PY ?= .venv/bin/python
-.PHONY: site setup clean-data stops load routeinfo fares expand levels crowding backtest sanity gpscheck export web serve test crowding-all query
+.PHONY: site setup clean-data stops load routeinfo fares expand levels crowding backtest sanity export web serve test crowding-all query
 setup:
 	python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 clean-data:
@@ -21,8 +21,6 @@ backtest: levels
 	$(PY) -m bharosa.backtest
 sanity: levels
 	$(PY) -m bharosa.sanity
-gpscheck:
-	$(PY) -m bharosa.gps_check
 export: levels
 	$(PY) -m bharosa.export
 web:

@@ -18,7 +18,7 @@ Put the data in `data/raw/`:
 make crowding-all               # clean, match stops, loads, route facts, fare check, levels, backtest, sanity, export (~110 s)
 make serve                      # http://localhost:8000  live planner: any stop to any stop, plus route map and operators
 make web                        # same pages, static, demo trips only
-make test                       # 33 tests
+make test                       # 32 tests
 make site                       # dist/: upload to any static host
 make query ROUTE=717AUP         # stretch-by-stretch table in the terminal
 ```
@@ -41,7 +41,7 @@ Most Problem 2 entries will turn tickets into a load, colour it, and draw a plan
 - `web/`: planner (option list beside a map that colours each trip stretch by stretch), route map, operators page. `make serve` adds live planning for any trip. The map uses OpenStreetMap tiles and the Leaflet library from a CDN, so it needs internet; without it the list still works.
 
 ## Status and limits
-All stages run on the real October tickets and GTFS. GPS cross-check not built. Absolute loads are not validated against an independent count: bus size per route is inferred, ticket share and pass-holder uplift are assumed ranges, and planner times are scheduled. Women ride free on the Pink Saheli card and those rides are not in the tickets (all 2.56M are paid), so crowding is likely underestimated where many women ride. See [docs/METHOD.md](docs/METHOD.md) §3-6.
+All stages run on the real October tickets and GTFS. Absolute loads are not validated against an independent count such as GPS dwell times or manual counts: bus size per route is inferred, ticket share and pass-holder uplift are assumed ranges, and planner times are scheduled. Women ride free on the Pink Saheli card and those rides are not in the tickets (all 2.56M are paid), so crowding is likely underestimated where many women ride. See [docs/METHOD.md](docs/METHOD.md) §3-6.
 
 ## Layout
 `src/bharosa/` pipeline stages (`python -m bharosa.<name>`) · `planner/` connection-scan planner · `web/` UI · `data/` raw (ignored), interim, out · `tests/`

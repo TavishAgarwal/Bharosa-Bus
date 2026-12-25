@@ -14,7 +14,6 @@ def _get(name: str, default: str) -> str:
 
 TICKETS_CSV = Path(_get("TICKETS_CSV", "data/raw/October-Delhi.csv"))
 GTFS_DIR = Path(_get("GTFS_DIR", "data/raw/gtfs"))
-GPS_DIR = Path(_get("GPS_DIR", "data/raw/gps"))
 OUT_DIR = Path(_get("OUT_DIR", "data/out"))
 INTERIM_DIR = Path("data/interim")
 
